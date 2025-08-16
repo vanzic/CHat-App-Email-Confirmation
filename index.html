@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Email Confirmed</title>
+  <meta name="description" content="Your email has been successfully confirmed." />
+
+  <style>
+    /* ---------- Design Tokens ---------- */
+    :root{
+      --bg: #0b0f1a;
+      --card: #0f1424;
+      --text: #e6e9f2;
+      --muted: #9aa3b2;
+      --accent: #6ee7f0;
+      --accent-2: #77f29b;
+      --ring: #2b375a;
+      --success: #22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+
+    /* Light mode */
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f7f8fb;
+        --card: #ffffff;
+        --text: #0f1424;
+        --muted: #556070;
+        --accent: #0ea5e9;
+        --accent-2: #10b981;
+        --ring: #dbe3f3;
+        --success: #16a34a;
+        --shadow: 0 10px 30px rgba(28,35,49,.12);
+      }
+    }
+
+    /* ---------- Page Layout ---------- */
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(110,231,240,.18), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(119,242,155,.15), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: clip;
+      border: 1px solid var(--ring);
+      padding: 28px;
+    }
+
+    /* Decorative ring */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -60% -10% auto -10%;
+      height: 260px;
+      background:
+        radial-gradient(closest-side, rgba(110,231,240,.12), transparent 70%),
+        radial-gradient(closest-side, rgba(119,242,155,.10), transparent 70%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    /* ---------- Header / Icon ---------- */
+    .icon-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 8px auto 14px;
+      background:
+        radial-gradient(120% 120% at 30% 30%, rgba(119,242,155,.30), rgba(110,231,240,.30)),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .title {
+      margin: 6px 0 8px;
+      text-align: center;
+      font-size: clamp(20px, 2.5vw, 26px);
+      letter-spacing: .2px;
+    }
+
+    .subtitle {
+      margin: 0 auto 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+      max-width: 36ch;
+    }
+
+    /* ---------- Call-to-Action ---------- */
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0f1a;
+      box-shadow: 0 6px 18px rgba(34,197,94,.25);
+    }
+    .btn-primary:active { transform: translateY(1px) scale(.99); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--ring);
+    }
+    .btn-outline:active { transform: translateY(1px) scale(.99); }
+
+    /* ---------- Details Row ---------- */
+    .details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 18px 0 8px;
+      padding: 12px;
+      background: rgba(127, 140, 169, .06);
+      border: 1px dashed var(--ring);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .kv { display: flex; justify-content: space-between; gap: 8px; }
+    .kv span:first-child { color: var(--muted); }
+    .kv strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- Footer ---------- */
+    .foot {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .foot a { color: inherit; text-underline-offset: 3px; }
+
+    /* ---------- Animation / Motion ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: rise .5s ease-out both; }
+      .icon svg { animation: pop .5s cubic-bezier(.2,.8,.2,1) .05s both; }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pop {
+      0%   { transform: scale(.8); opacity: 0; }
+      60%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- Responsive Tweaks ---------- */
+    @media (min-width: 560px) {
+      .card { padding: 32px; }
+      .actions { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main" aria-labelledby="title">
+    <section class="card" aria-live="polite">
+      <div class="icon-wrap" aria-hidden="true">
+        <!-- Success Check Icon (inline SVG for crisp rendering) -->
+        <div class="icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--accent)"/>
+                <stop offset="100%" stop-color="var(--accent-2)"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z" fill="url(#g)" opacity="0.25"/>
+            <path d="M16.97 8.97l-5.657 5.657L7.03 10.343" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 id="title" class="title" role="status">Email confirmed 🎉</h1>
+      <p class="subtitle">
+        Thanks! Your email address has been successfully verified. You can now continue to your account.
+      </p>
+
+      <p class="foot">
+        Didn’t make this change? <a href="/support">Contact support</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
